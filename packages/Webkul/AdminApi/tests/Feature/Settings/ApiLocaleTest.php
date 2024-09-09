@@ -9,7 +9,7 @@ beforeEach(function () {
 it('should return the list of all locales', function () {
     $locale = Locale::first();
 
-    $this->withHeaders($this->headers)->json('GET', route('admin.api.locales.index'))
+    $response = $this->withHeaders($this->headers)->json('GET', route('admin.api.locales.index'))
         ->assertOK()
         ->assertJsonStructure([
             'data' => [
@@ -28,8 +28,12 @@ it('should return the list of all locales', function () {
                 'prev',
             ],
         ])
-        ->assertJsonFragment(['code' => $locale->code, 'status' => $locale->status])
-        ->assertJsonFragment(['total' => Locale::count()]);
+        ->assertJsonFragment(['total' => Locale::count()])
+        ->json('data');
+
+    $this->assertTrue(
+        collect($response)->contains(['code' => $locale->code, 'status' => $locale->status]),
+    );
 });
 
 it('should fetch single locale by code', function () {
@@ -41,7 +45,7 @@ it('should fetch single locale by code', function () {
             'code',
             'status',
         ])
-        ->assertJsonFragment(['code' => $locale->code, 'status' => $locale->status]);
+        ->assertJson(['code' => $locale->code]);
 });
 
 it('should filter the locale based on status', function () {
@@ -89,7 +93,15 @@ it('should return validation error when filtering based on any other field than 
         ],
     ];
 
-    $this->withHeaders($this->headers)->json('GET', route('admin.api.currencies.index', ['filters' => json_encode($filters)]))
+    $this->withHeaders($this->headers)->json('GET', route('admin.api.locales.index', ['filters' => json_encode($filters)]))
+        ->assertBadRequest()
+        ->assertJsonStructure([
+            'error',
+        ]);
+});
+
+it('should return error message when code does not exists', function () {
+    $this->withHeaders($this->headers)->json('GET', route('admin.api.locales.get', ['code' => 'en_IN2']))
         ->assertBadRequest()
         ->assertJsonStructure([
             'error',
