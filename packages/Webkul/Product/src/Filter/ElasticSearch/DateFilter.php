@@ -15,8 +15,8 @@ class DateFilter extends AbstractElasticSearchAttributeFilter implements FilterI
      * @param  array  $supportedFields
      */
     public function __construct(
-        array $supportedAttributeTypes = [AttributeTypes::ATTRIBUTE_TYPES[6], AttributeTypes::ATTRIBUTE_TYPES[7]],
-        array $supportedOperators = [Operators::IN_LIST, Operators::CONTAINS]
+        array $supportedAttributeTypes = [AttributeTypes::ATTRIBUTE_TYPES[7]],
+        array $supportedOperators = [Operators::IN_LIST, Operators::BETWEEN]
     ) {
         $this->supportedAttributeTypes = $supportedAttributeTypes;
         $this->supportedOperators = $supportedOperators;
