@@ -10,9 +10,6 @@ use Webkul\ElasticSearch\QueryString;
  */
 class SkuOrUniversalFilter extends AbstractElasticSearchAttributeFilter
 {
-    /**
-     * @param  array  $supportedAttributeTypes
-     */
     public function __construct(
         protected AttributeService $attributeService,
     ) {}
@@ -29,6 +26,7 @@ class SkuOrUniversalFilter extends AbstractElasticSearchAttributeFilter
         if ($this->queryBuilder === null) {
             throw new \LogicException('The search query builder is not initialized in the filter.');
         }
+
         $clauses = [];
 
         foreach ($fields as $attribute) {
