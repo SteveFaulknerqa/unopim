@@ -42,7 +42,9 @@ class BooleanFilter extends AbstractElasticSearchAttributeFilter
             case FilterOperators::IN:
                 $clause = [
                     'terms' => [
-                        $attributePath => $value,
+                        $attributePath => array_map(function ($val) {
+                            return ($val == '1') ? true : false;
+                        }, $value),
                     ],
                 ];
 
@@ -51,7 +53,9 @@ class BooleanFilter extends AbstractElasticSearchAttributeFilter
             case FilterOperators::EQUAL:
                 $clause = [
                     'terms' => [
-                        $attributePath => $value,
+                        $attributePath => array_map(function ($val) {
+                            return ($val == '1') ? true : false;
+                        }, $value),
                     ],
                 ];
 
