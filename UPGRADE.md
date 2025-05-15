@@ -1,10 +1,16 @@
-# 🔼 UPGRADE GUIDE: Unopim `v0.1.x` → `v0.2.0`
+# 🔼 UPGRADE GUIDE
 
-> This guide helps you safely upgrade your Unopim installation from any `v0.1.x` version to `v0.2.0`. You can follow the **manual** steps.
+> This guide helps you safely upgrade your Unopim installation. Follow the **manual upgrade steps** or use the **automated upgrade script** for minor patches.
 
 ---
 
-## 🛠️ MANUAL UPGRADE STEPS
+- [Manual Upgrade Steps](#manual-upgrade-steps)
+- [Automated Upgrade Script](#automated-upgrade-script)
+
+---
+
+<a name="manual-upgrade-steps"></a>
+## 🛠️ Manual Upgrade Steps
 
 ### 1. **Backup Your Current Project**
 
@@ -18,7 +24,7 @@ mysqldump -u your_db_user -p your_db_name > backup.sql
 ```
 * **Stop processes** either wait for all processes to stop or stop the queue worker safely.
 
-Make sure to keep these backups safe in case something goes wrong during the upgrade.
+**Make sure to keep these backups safe in case something goes wrong during the upgrade.**
 
 ### 2. **Download the Release**
 
@@ -74,4 +80,27 @@ sudo supervisorctl restart unopim-worker
 
 ## ✅ Upgrade Complete!
 
-After following these steps, your Unopim should be successfully upgraded to version `v0.2.0`. Test your application thoroughly to make sure everything works as expected.
+After following these steps, your Unopim should be successfully upgraded. Test your application thoroughly to make sure everything works as expected.
+
+---
+
+<a name="automated-upgrade-script"></a>
+## 🛠️ Automated Upgrade Script
+
+### 1. Download the Script
+
+Download the upgrade script for your Unopim version.
+
+### 2. Execute the Script
+
+Place the script in the directory of your Unopim project and execute it from the terminal:
+
+```bash
+./upgrade.sh
+```
+
+---
+
+## ✅ Upgrade Complete!
+
+After following these steps, your Unopim should be successfully upgraded. Test your application thoroughly to make sure everything works as expected.
